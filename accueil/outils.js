@@ -1,4 +1,4 @@
-// Fichier généré automatiquement à partir du dossier Outils/ : ne pas modifier à la main.
+// Fichier généré automatiquement à partir du dossier outils/ : ne pas modifier à la main.
 // Pour ajouter un outil : voir README.md
 window.LABERUN76 = {
   "categories": [
@@ -14,7 +14,7 @@ window.LABERUN76 = {
           "titre": "Organisateur de récréation",
           "description": "Qui surveille quand ? Un organiseur de planning simple, avec étiquettes déplaçables.",
           "icone": "⚡",
-          "lien": "./Outils/orga-recre/orga_recre.html"
+          "lien": "./outils/orga-recre/orga_recre.html"
         }
       ]
     },
@@ -30,7 +30,7 @@ window.LABERUN76 = {
           "titre": "Tirage au sort",
           "description": "Tirer au sort un nom ou lancer des dés, avec animation, plein écran et historique.",
           "icone": "🎲",
-          "lien": "./Outils/tirage-au-sort/index.html"
+          "lien": "./outils/tirage-au-sort/index.html"
         }
       ]
     }

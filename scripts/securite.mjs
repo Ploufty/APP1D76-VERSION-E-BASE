@@ -16,7 +16,8 @@ const fichiers = [];
     // Dossiers techniques et fichiers système ignorés par git (jamais publiés)
     if (f === '.git' || f === 'node_modules' || /^(\.ds_store|thumbs\.db|desktop\.ini)$/i.test(f)) continue;
     const p = join(d, f), st = lstatSync(p);
-    if (st.isSymbolicLink()) bloquants.push(`${rel(p)} : lien symbolique publié.`);
+    // Compétences pour les assistants (.claude/skills → .agents/skills) : liens autorisés, ces dossiers ne sont jamais publiés
+    if (st.isSymbolicLink()) { if (!/^\.claude\/skills\//.test(rel(p))) bloquants.push(`${rel(p)} : lien symbolique publié.`); }
     else if (st.isDirectory()) parcourir(p);
     else fichiers.push({ p, taille: st.size });
   }

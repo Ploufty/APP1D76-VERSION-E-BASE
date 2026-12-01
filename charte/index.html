@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Guide visuel de la charte LabERUN76 : tout ce qui est montré ici vient de charte.css et charte.js.
+     Règles d'usage : docs/CHARTE.md. Les couleurs et contrastes affichés sont lus en direct dans les jetons. -->
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte graphique - LabERUN76</title>
+<meta name="description" content="Guide visuel de la charte LabERUN76 : logo, couleurs, typographie, espacements et composants.">
+<meta name="theme-color" content="#0b5a73">
+<link rel="icon" href="icones/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="charte.css">
+<script src="charte.js"></script>
+<style>
+  /* Mise en page propre au guide (jetons de la charte uniquement) */
+  :root { --largeur: 64rem; }
+  .guide h2 { color: var(--primary); font-size: var(--t-xl); margin-bottom: var(--e-2); }
+  .guide > section { margin-bottom: var(--e-5); }
+  .guide > section > p.hint { margin-bottom: var(--e-4); }
+  .grille { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+  .nuance { border: 1px solid var(--border); border-radius: var(--r-l); overflow: hidden; background: var(--surface); }
+  .nuance .ech { height: 4.5rem; display: flex; align-items: flex-end; padding: var(--e-2) var(--e-3); font-weight: 700; }
+  .nuance div + div { padding: var(--e-2) var(--e-3); font-size: var(--t-s); }
+  .nuance code { font-size: var(--t-xs); }
+  .ok { color: var(--green); font-weight: 700; }
+  .ko { color: var(--danger); font-weight: 700; }
+  .logo-grand { display: flex; align-items: center; gap: var(--e-5); flex-wrap: wrap; }
+  .logo-grand img { width: 6rem; height: 6rem; border-radius: var(--r-l); }
+  .echelle { display: grid; gap: var(--e-2); }
+  .echelle > div { display: flex; align-items: baseline; gap: var(--e-4); flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-block: var(--e-2); }
+  .echelle code { min-width: 9rem; font-size: var(--t-xs); color: var(--muted); }
+  .barre { height: 1rem; background: var(--primary); border-radius: var(--r-s); }
+  .boites { display: flex; gap: var(--e-4); flex-wrap: wrap; }
+  .boites > div { width: 7rem; height: 5rem; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font-size: var(--t-xs); text-align: center; }
+  code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="filet" aria-hidden="true"></div>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container brandbar">
+    <a class="brand" href="../index.html" aria-label="Retour à l'accueil LabERUN76">
+      <span class="back" aria-hidden="true">←</span>
+      <img class="logo" src="icones/icon.svg" alt="" width="36" height="36">
+      <span><b>LabERUN<span>76</span></b><small>Mission Numérique Éducatif 76</small></span>
+    </a>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Activer le mode sombre">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container guide" id="contenu" tabindex="-1">
+  <div class="titre-page">
+    <h1>Charte <span class="accent">graphique</span></h1>
+    <p>Une seule source : <code>charte/charte.css</code> et <code>charte/charte.js</code>. Changez le thème ou le contraste avec les boutons de l'en-tête : tout se met à jour.</p>
+  </div>
+
+  <section aria-labelledby="t-logo">
+    <h2 id="t-logo">Logo et nom</h2>
+    <div class="card logo-grand">
+      <img src="icones/icon.svg" alt="Logo LabERUN76 : « 76 » blanc sur carré bleu canard, bulle et trait orange">
+      <div>
+        <p class="brand"><span><b>LabERUN<span>76</span></b><small>Mission Numérique Éducatif 76</small></span></p>
+        <p class="hint">Logo provisoire. Le nom s'écrit toujours « LabERUN » en bleu canard et « 76 » en orange.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-couleurs">
+    <h2 id="t-couleurs">Couleurs</h2>
+    <p class="hint">Des rôles, pas des teintes : on écrit <code>var(--primary)</code>, jamais <code>#0b5a73</code>. Contraste calculé sur le fond des cartes (AA : 4,5:1 minimum pour le texte).</p>
+    <div class="grille" id="couleurs"></div>
+  </section>
+
+  <section aria-labelledby="t-texte">
+    <h2 id="t-texte">Typographie</h2>
+    <p class="hint">Atkinson Hyperlegible, 400 et 700, conçue pour la lisibilité (zéro barré voulu). Six tailles et deux titres fluides.</p>
+    <div class="card echelle">
+      <div><code>--t-titre-accueil</code><span style="font-size:var(--t-titre-accueil);font-weight:700;color:var(--primary)">Grand titre</span></div>
+      <div><code>--t-titre</code><span style="font-size:var(--t-titre);font-weight:700;color:var(--primary)">Titre de page</span></div>
+      <div><code>--t-xl</code><span style="font-size:var(--t-xl);font-weight:700">Titre de section</span></div>
+      <div><code>--t-l</code><span style="font-size:var(--t-l)">Texte mis en avant</span></div>
+      <div><code>--t-m</code><span style="font-size:var(--t-m)">Texte courant 0123456789</span></div>
+      <div><code>--t-s</code><span style="font-size:var(--t-s)">Aide, légende, bouton secondaire</span></div>
+      <div><code>--t-xs</code><span style="font-size:var(--t-xs)">Petite mention</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-espaces">
+    <h2 id="t-espaces">Espacements, arrondis, ombres</h2>
+    <p class="hint">Sept espacements (<code>--e-1</code> à <code>--e-7</code>), cinq arrondis, trois ombres. Zone tactile minimale : <code>--cible</code> (44 px).</p>
+    <div class="card echelle" id="espaces"></div>
+    <div class="boites" style="margin-top:var(--e-4)">
+      <div style="border-radius:var(--r-s)">--r-s</div>
+      <div style="border-radius:var(--r-m)">--r-m</div>
+      <div style="border-radius:var(--r-l)">--r-l</div>
+      <div style="border-radius:var(--r-xl)">--r-xl</div>
+      <div style="border-radius:var(--r-pill)">--r-pill</div>
+      <div style="border-radius:var(--r-l);box-shadow:var(--o-1)">--o-1</div>
+      <div style="border-radius:var(--r-l);box-shadow:var(--o-2)">--o-2</div>
+      <div style="border-radius:var(--r-l);box-shadow:var(--o-3)">--o-3</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-boutons">
+    <h2 id="t-boutons">Boutons</h2>
+    <div class="card btn-row">
+      <button type="button" class="btn">.btn</button>
+      <button type="button" class="btn btn-ghost">.btn-ghost</button>
+      <button type="button" class="btn btn-accent">.btn-accent</button>
+      <button type="button" class="btn-remove" aria-label="Supprimer (exemple)">✕</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-formulaires">
+    <h2 id="t-formulaires">Étape, formulaire, tableau, alertes</h2>
+    <section class="step">
+      <button type="button" class="step-header" aria-expanded="true" aria-controls="ex-etape">
+        <span class="step-num">1</span><span class="step-title">Étape repliable (.step)</span>
+        <svg class="step-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="step-body" id="ex-etape">
+        <div class="form-row">
+          <div><label for="ex-champ">Champ (.form-row)</label><input type="text" id="ex-champ" placeholder="Exemple"></div>
+          <label class="toggle-wrap"><span class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></span>Interrupteur</label>
+        </div>
+        <p class="hint">Texte d'aide (.hint).</p>
+      </div>
+    </section>
+    <div class="table-wrap" style="margin-block:var(--e-4)">
+      <table class="table">
+        <thead><tr><th scope="col">Jour</th><th scope="col">Service</th></tr></thead>
+        <tbody><tr><td>Lundi</td><td>Matin</td></tr><tr><td>Mardi</td><td>Midi</td></tr></tbody>
+      </table>
+    </div>
+    <div class="alert alert-info">.alert-info : une information utile.</div>
+    <div class="alert alert-warning">.alert-warning : attention à ce point.</div>
+    <div class="alert alert-error">.alert-error : réservé aux erreurs.</div>
+    <p>Information manquante : <span class="a-definir">à compléter</span></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <nav class="pied-liens" aria-label="Liens utiles">
+    <ul>
+      <li><a href="../pages/plan-du-site.html">Plan du site<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></a></li>
+      <li><a href="../pages/mentions-legales.html">Mentions légales<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></a></li>
+      <li><a href="../pages/contact.html">Contact<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+      <li><a href="../pages/accessibilite.html">Accessibilité : non conforme<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8.5 12 10l7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></a></li>
+      <li><button type="button" data-affichage hidden>Paramètres d'accessibilité<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></li>
+    </ul>
+  </nav>
+  <p>Retrouver la Mission Numérique 76 sur <a href="https://prim76.ac-normandie.fr/numerique">Prim76</a></p>
+  <p>Académie de Normandie · Seine-Maritime (76) · Mission Numérique Éducatif 76</p>
+</footer>
+
+<script>
+(() => {
+  // Nuancier : lit les jetons en direct et calcule le contraste sur --surface
+  const COULEURS = [
+    ['--primary', 'Bleu canard : titres, liens, boutons'], ['--accent', 'Orange : mot mis en avant, « 76 », bouton principal'],
+    ['--danger', 'Rouge : erreurs et suppressions seulement'], ['--green', 'Vert : réussite, validé'],
+    ['--orange', 'Orange foncé : avertissement'], ['--text', 'Texte'], ['--muted', 'Texte secondaire'],
+    ['--bg', 'Fond de page'], ['--surface', 'Fond des cartes'], ['--border', 'Bordures (décor)']
+  ];
+  const DECOR = ['--bg', '--surface', '--border'];   // pas du texte : contraste non exigé
+  const rgb = c => { const x = document.createElement('i'); x.style.color = c; document.body.append(x); const v = getComputedStyle(x).color.match(/[\d.]+/g).map(Number); x.remove(); return v; };
+  const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const box = document.getElementById('couleurs');
+  const dessiner = () => {
+    const cs = getComputedStyle(document.documentElement), fond = rgb(cs.getPropertyValue('--surface').trim());
+    box.innerHTML = COULEURS.map(([v, role]) => {
+      const val = cs.getPropertyValue(v).trim(), r = ratio(rgb(val), fond), decor = DECOR.includes(v);
+      const note = decor ? 'décor' : `<span class="${r >= 4.5 ? 'ok' : 'ko'}">${r.toFixed(1).replace('.', ',')}:1 ${r >= 4.5 ? 'AA ✓' : '✗'}</span>`;
+      return `<div class="nuance"><div class="ech" style="background:var(${v});color:${decor ? 'var(--text)' : 'var(--on-accent)'}">Aa</div>
+        <div><code>${Outil.esc(v)}</code> <code>${Outil.esc(val)}</code><br>${Outil.esc(role)}<br>${note}</div></div>`;
+    }).join('');
+  };
+  dessiner();
+  document.addEventListener('charte:affichage', dessiner);
+
+  // Échelle d'espacements
+  document.getElementById('espaces').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n =>
+    `<div><code>--e-${n}</code><span class="barre" style="width:var(--e-${n})"></span></div>`).join('');
+})();
+</script>
+</body>
+</html>

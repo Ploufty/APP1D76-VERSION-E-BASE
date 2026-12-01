@@ -1,5 +1,5 @@
 # LabERUN76 — publication sur la Forge (GitLab Pages)
-#   branche par défaut (main) : relit Outils/, régénère la page, contrôle la sécurité, puis publie public/
+#   branche par défaut (main) : relit outils/, régénère la page, contrôle la sécurité, puis publie public/
 #   autres branches et demandes de fusion : mêmes vérifications, sans publier
 # Adresse provisoire : https://missionnumerique76.forge.apps.education.fr/laberun76
 # Aucune dépendance npm : seule l'image Node.js est nécessaire.
@@ -17,9 +17,9 @@ pages:
   script:
     - npm run generer                  # outils.js, CSP de index.html, sw.js + contrôle de sécurité
     - mkdir public
-    # Seuls les fichiers du site sont publiés (pas a-migrer/, scripts/, documentation…)
-    - cp -r index.html plan-du-site.html mentions-legales.html contact.html accessibilite.html sw.js manifest.webmanifest accueil Outils public/
-    - rm -rf public/Outils/_modele public/Outils/categories.json
+    # Seuls les fichiers du site sont publiés (pas a-integrer/, scripts/, documentation…)
+    - cp -r index.html sw.js manifest.webmanifest charte accueil pages outils public/
+    - rm -rf public/outils/_modele public/outils/categories.json
   artifacts:
     paths: [public]
   rules:

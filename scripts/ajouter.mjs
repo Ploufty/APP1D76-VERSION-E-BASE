@@ -1,4 +1,4 @@
-// Assistant : crée ou modifie la fiche outil.json d'un dossier déposé dans Outils/  →  npm run ajouter
+// Assistant : crée ou modifie la fiche outil.json d'un dossier déposé dans outils/  →  npm run ajouter
 import { readdirSync, writeFileSync, existsSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -35,9 +35,9 @@ async function choisir(q, options, defaut) {
 const oui = async q => !/^n/i.test(await ligne(`${q} (O/n) : `));
 
 /* ---------- 1. Dossier de l'outil ---------- */
-console.log('\n=== Fiche d\'un outil (dossier Outils/) ===\n');
+console.log('\n=== Fiche d\'un outil (dossier outils/) ===\n');
 const dossiers = readdirSync(OUTILS).filter(d => !/^[._]/.test(d) && lstatSync(join(OUTILS, d)).isDirectory()).sort();
-if (!dossiers.length) { console.log('Aucun dossier dans Outils/ : glissez d\'abord le dossier de l\'outil dans Outils/.'); process.exit(1); }
+if (!dossiers.length) { console.log('Aucun dossier dans outils/ : glissez d\'abord le dossier de l\'outil dans outils/.'); process.exit(1); }
 const sansFiche = dossiers.filter(d => !existsSync(join(OUTILS, d, FICHE)));
 const ordre = [...sansFiche, ...dossiers.filter(d => !sansFiche.includes(d))];
 console.log(sansFiche.length ? `${sansFiche.length} dossier(s) sans fiche, proposés en premier :` : 'Tous les dossiers ont une fiche. Choisissez celle à modifier :');
@@ -49,7 +49,7 @@ const existante = existsSync(cheminFiche) ? lireJSON(cheminFiche) : {};
 const pages = readdirSync(join(OUTILS, dossier)).filter(f => /\.html?$/i.test(f));
 let page = existante.page || 'index.html';
 if (!pages.includes(page)) {
-  if (!pages.length) { console.log(`\nLe dossier Outils/${dossier}/ ne contient aucune page .html.`); process.exit(1); }
+  if (!pages.length) { console.log(`\nLe dossier outils/${dossier}/ ne contient aucune page .html.`); process.exit(1); }
   page = pages[await choisir('\nPage d\'accueil de l\'outil (pas de index.html)', pages, 1)];
 }
 // Valeurs proposées : fiche existante, sinon titre et description lus dans la page
@@ -61,7 +61,7 @@ const proposition = {
 };
 
 /* ---------- 2. Informations affichées ---------- */
-console.log(`\nOutil : Outils/${dossier}/${page}`);
+console.log(`\nOutil : outils/${dossier}/${page}`);
 const fiche = {
   titre: await demander('Nom affiché', { defaut: proposition.titre }),
   description: await demander('Description (une phrase)', { defaut: proposition.description, max: 160 }),
@@ -88,7 +88,7 @@ if (page !== 'index.html') fiche.page = page;
 for (const k of ['ordre', 'url']) if (existante[k] !== undefined) fiche[k] = existante[k];
 
 /* ---------- 4. Enregistrement et vérification ---------- */
-console.log(`\n  ${categorie.icone} ${categorie.titre} › ${fiche.icone} ${fiche.titre}\n  ${fiche.description}\n  → Outils/${dossier}/${page}\n`);
+console.log(`\n  ${categorie.icone} ${categorie.titre} › ${fiche.icone} ${fiche.titre}\n  ${fiche.description}\n  → outils/${dossier}/${page}\n`);
 if (!(await oui('Enregistrer'))) { console.log('Annulé, rien n\'a été modifié.'); process.exit(0); }
 if (i === categories.length) writeFileSync(FICHIER_CATEGORIES, JSON.stringify([...categories, categorie], null, 2) + '\n');
 writeFileSync(cheminFiche, JSON.stringify(fiche, null, 2) + '\n');
@@ -98,7 +98,7 @@ const { erreurs } = construireCatalogue();
 if (erreurs.length) console.log(`\n⚠ Fiche enregistrée, mais le catalogue signale :\n${erreurs.map(e => '  • ' + e).join('\n')}`);
 else {
   generer(); // met à jour accueil/outils.js, la CSP et sw.js
-  console.log(`\n✔ Outils/${dossier}/${FICHE} enregistré, page d'accueil mise à jour.`);
+  console.log(`\n✔ outils/${dossier}/${FICHE} enregistré, page d'accueil mise à jour.`);
 }
 console.log(`
 Étapes suivantes :
