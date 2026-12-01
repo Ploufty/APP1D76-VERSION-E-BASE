@@ -1,8 +1,8 @@
-// Met à jour la page d'accueil à partir du dossier Outils/  →  npm run generer
-//   1. Catalogue : parcourt Outils/, lit et vérifie chaque fiche outil.json
+// Met à jour la page d'accueil à partir du dossier outils/  →  npm run generer
+//   1. Catalogue : parcourt outils/, lit et vérifie chaque fiche outil.json
 //   2. accueil/outils.js : liste des outils rangés par catégorie (lue par la page)
-//   3. index.html : empreinte du script intégré dans la politique de sécurité (CSP)
-//   4. plan-du-site.html : liste des outils, entre <!-- outils:debut --> et <!-- outils:fin -->
+//   3. index.html : politique de sécurité (CSP), avec l'empreinte d'un éventuel script intégré
+//   4. pages/plan-du-site.html : liste des outils, entre <!-- outils:debut --> et <!-- outils:fin -->
 //   5. sw.js : version et liste des fichiers pour le hors ligne
 // « npm run verifier » vérifie seulement, sans rien écrire.
 // Le catalogue est aussi utilisé par l'assistant (ajouter.mjs) et le contrôle de sécurité (securite.mjs).
@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 export const RACINE = fileURLToPath(new URL('..', import.meta.url));
-export const OUTILS = join(RACINE, 'Outils');
+export const OUTILS = join(RACINE, 'outils');
 export const FICHIER_CATEGORIES = join(OUTILS, 'categories.json');
 export const FICHE = 'outil.json';
 export const COULEURS = ['bleu', 'rouge', 'vert', 'orange', 'violet', 'turquoise'];
@@ -58,15 +58,15 @@ export function infosPage(fichier) {
 //   categories : [{ id, titre, court, description, icone, couleur, outils: [{ titre, description, icone, lien }] }]
 export function construireCatalogue() {
   const erreurs = [], avertissements = [];
-  if (!existsSync(OUTILS)) return { categories: [], erreurs: ['Le dossier Outils/ est introuvable.'], avertissements, dossiers: [] };
+  if (!existsSync(OUTILS)) return { categories: [], erreurs: ['Le dossier outils/ est introuvable.'], avertissements, dossiers: [] };
 
   // 1. Catégories
   let cats = [];
   try { cats = lireJSON(FICHIER_CATEGORIES); } catch (e) { erreurs.push(e.message); }
-  if (!Array.isArray(cats)) { erreurs.push('Outils/categories.json doit contenir une liste [ … ].'); cats = []; }
+  if (!Array.isArray(cats)) { erreurs.push('outils/categories.json doit contenir une liste [ … ].'); cats = []; }
   const ids = new Set();
   cats.forEach((c, i) => {
-    const ou = `Outils/categories.json › catégorie n°${i + 1} (${c?.titre || 'sans titre'})`;
+    const ou = `outils/categories.json › catégorie n°${i + 1} (${c?.titre || 'sans titre'})`;
     for (const k of ['id', 'titre', 'description', 'icone', 'couleur']) if (!texte(c?.[k])) erreurs.push(`${ou} : champ « ${k} » manquant.`);
     if (texte(c?.id) && !/^[a-z0-9-]+$/.test(c.id)) erreurs.push(`${ou} : l'id « ${c.id} » doit être en minuscules sans accent (lettres, chiffres, tirets).`);
     if (ids.has(c?.id)) erreurs.push(`${ou} : l'id « ${c.id} » est déjà utilisé.`);
@@ -78,7 +78,7 @@ export function construireCatalogue() {
   const dossiers = readdirSync(OUTILS).filter(d => !d.startsWith('.') && !d.startsWith('_') && lstatSync(join(OUTILS, d)).isDirectory()).sort();
   const outils = [];
   for (const d of dossiers) {
-    const ou = `Outils/${d}/`, cheminFiche = join(OUTILS, d, FICHE);
+    const ou = `outils/${d}/`, cheminFiche = join(OUTILS, d, FICHE);
     // Page d'entrée par défaut : index.html, ou la seule page .html du dossier s'il n'y en a qu'une
     const pages = readdirSync(join(OUTILS, d)).filter(f => /\.html?$/i.test(f));
     const pageParDefaut = !pages.includes('index.html') && pages.length === 1 ? pages[0] : 'index.html';
@@ -114,7 +114,7 @@ export function construireCatalogue() {
         erreurs.push(`${ou}${FICHE} : « page » doit être un fichier du dossier (ex. index.html), sans « .. » ni « / » au début.`);
       } else {
         const r = trouver(join(OUTILS, d), page);
-        if (r.ok) lien = `./Outils/${[d, ...page.split('/')].map(encodeURIComponent).join('/')}`;
+        if (r.ok) lien = `./outils/${[d, ...page.split('/')].map(encodeURIComponent).join('/')}`;
         else erreurs.push(r.proche
           ? `${ou} : « ${page} » introuvable, mais « ${r.proche} » existe. Attention aux majuscules : le serveur fait la différence, Windows non.`
           : `${ou} : la page « ${page} » est introuvable dans le dossier.`);
@@ -131,7 +131,7 @@ export function construireCatalogue() {
       .map(({ titre, description, icone, lien }) => ({ titre, description, icone, lien }))
   })).filter(c => c.outils.length);
 
-  if (!outils.length && !erreurs.length) erreurs.push('Aucun outil trouvé : déposez un dossier par outil dans Outils/.');
+  if (!outils.length && !erreurs.length) erreurs.push('Aucun outil trouvé : déposez un dossier par outil dans outils/.');
   return { categories, erreurs, avertissements, dossiers };
 }
 
@@ -156,7 +156,7 @@ export function generer({ verifierSeulement = false } = {}) {
   if (verifierSeulement) return ecrits;
 
   // 2. accueil/outils.js
-  ecrire('accueil/outils.js', `// Fichier généré automatiquement à partir du dossier Outils/ : ne pas modifier à la main.
+  ecrire('accueil/outils.js', `// Fichier généré automatiquement à partir du dossier outils/ : ne pas modifier à la main.
 // Pour ajouter un outil : voir README.md
 window.LABERUN76 = ${JSON.stringify({ categories }, null, 2).replace(/</g, '\\u003c')};
 `);
@@ -164,7 +164,7 @@ window.LABERUN76 = ${JSON.stringify({ categories }, null, 2).replace(/</g, '\\u0
   // 3. Politique de sécurité de index.html
   let html = lire('index.html');
   const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
-  const csp = [`default-src 'self'`, `script-src 'self' ${inline.join(' ')}`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data:`,
+  const csp = [`default-src 'self'`, ['script-src', `'self'`, ...inline].join(' '), `style-src 'self' 'unsafe-inline'`, `img-src 'self' data:`,
     `font-src 'self' https://cdn.jsdelivr.net`, `connect-src 'self' https://cdn.jsdelivr.net`, `manifest-src 'self'`, `worker-src 'self'`,
     `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`].join('; ');
   html = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)/, (_, a, b) => a + csp + b);
@@ -173,22 +173,21 @@ window.LABERUN76 = ${JSON.stringify({ categories }, null, 2).replace(/</g, '\\u0
   // 4. Plan du site : liste des outils par catégorie (textes échappés, comme sur l'accueil)
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const liste = categories.map(c => `    <h3>${esc(c.icone)} ${esc(c.titre)}</h3>\n    <ul>\n`
-    + c.outils.map(o => `      <li><a href="${esc(o.lien)}">${esc(o.titre)}</a> : ${esc(o.description)}</li>\n`).join('') + '    </ul>\n').join('');
-  ecrire('plan-du-site.html', lire('plan-du-site.html')
+    + c.outils.map(o => `      <li><a href="${esc(o.lien.replace(/^\.\//, '../'))}">${esc(o.titre)}</a> : ${esc(o.description)}</li>\n`).join('') + '    </ul>\n').join('');
+  ecrire('pages/plan-du-site.html', lire('pages/plan-du-site.html')
     .replace(/(<!-- outils:debut[^>]*-->\n)[\s\S]*?(    <!-- outils:fin -->)/, (_, a, b) => a + liste + b));
 
-  // 5. Service worker : les pages de la racine et tout le dossier accueil/ (logo compris s'il existe) est gardé hors ligne,
+  // 5. Service worker : l'accueil, les pages, la charte et le dossier accueil/ (logo compris s'il existe) sont gardés hors ligne,
   //    sauf les fichiers cachés ou système ignorés par git (.DS_Store, Thumbs.db…) : sinon le poste et la Forge divergent.
   //    La version tient aussi compte des fichiers des outils : un outil modifié est rechargé partout.
   const ignore = f => f.startsWith('.') || /^(thumbs\.db|desktop\.ini)$/i.test(f);
   const lister = d => readdirSync(join(RACINE, d)).filter(f => !ignore(f)).sort()
     .flatMap(f => statSync(join(RACINE, d, f)).isDirectory() ? lister(`${d}/${f}`) : [`${d}/${f}`]);
-  const PAGES = ['index.html', 'plan-du-site.html', 'mentions-legales.html', 'contact.html', 'accessibilite.html'];
-  const locaux = [...PAGES, 'manifest.webmanifest', ...lister('accueil')];
+  const locaux = ['index.html', 'manifest.webmanifest', ...lister('pages'), ...lister('charte'), ...lister('accueil')];
   const empreinte = createHash('sha256');
   // Fins de ligne ramenées à \n : un poste Windows (CRLF) et la Forge (LF) calculent la même version
   const contenu = f => { const b = readFileSync(join(RACINE, f)); return /\.(html?|css|js|mjs|json|svg|txt|md|webmanifest)$/i.test(f) ? b.toString('utf8').replace(/\r\n/g, '\n') : b; };
-  [...locaux, ...lister('Outils')].forEach(f => empreinte.update(f).update(contenu(f)));
+  [...locaux, ...lister('outils')].forEach(f => empreinte.update(f).update(contenu(f)));
   const core = ['./', ...locaux.map(f => './' + f), POLICES + '400-normal.woff2', POLICES + '700-normal.woff2'];
   ecrire('sw.js', lire('sw.js')
     .replace(/const VERSION = [^;]+;/, `const VERSION = 'laberun76-${empreinte.digest('hex').slice(0, 10)}';`)

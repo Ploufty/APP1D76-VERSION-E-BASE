@@ -1,7 +1,7 @@
 /* LabERUN76 — service worker : fonctionnement hors ligne.
    VERSION et CORE sont mis à jour par « npm run generer » : les postes récupèrent la nouvelle version. */
-const VERSION = 'laberun76-95327e69af';
-const CORE = ["./","./index.html","./plan-du-site.html","./mentions-legales.html","./contact.html","./accessibilite.html","./manifest.webmanifest","./accueil/icones/apple-touch-icon.png","./accueil/icones/icon-192.png","./accueil/icones/icon-512.png","./accueil/icones/icon-maskable-512.png","./accueil/icones/icon.svg","./accueil/outil.css","./accueil/outil.js","./accueil/outils.js","./accueil/script.js","./accueil/style.css","https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/files/atkinson-hyperlegible-latin-400-normal.woff2","https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/files/atkinson-hyperlegible-latin-700-normal.woff2"];
+const VERSION = 'laberun76-34dacf8377';
+const CORE = ["./","./index.html","./manifest.webmanifest","./pages/accessibilite.html","./pages/contact.html","./pages/mentions-legales.html","./pages/plan-du-site.html","./charte/charte.css","./charte/charte.js","./charte/icones/apple-touch-icon.png","./charte/icones/icon-192.png","./charte/icones/icon-512.png","./charte/icones/icon-maskable-512.png","./charte/icones/icon.svg","./charte/index.html","./accueil/accueil.css","./accueil/accueil.js","./accueil/outils.js","https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/files/atkinson-hyperlegible-latin-400-normal.woff2","https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.0/files/atkinson-hyperlegible-latin-700-normal.woff2"];
 const POLICES = 'https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@';
 
 self.addEventListener('install', e => {
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
   const origine = new URL(req.url).origin === location.origin;
   if (req.method !== 'GET' || !(origine || req.url.startsWith(POLICES))) return;
   const chemin = origine ? new URL(req.url).pathname : '';
-  const frais = req.mode === 'navigate' || chemin.endsWith('/accueil/outils.js') || chemin.includes('/Outils/');
+  const frais = req.mode === 'navigate' || chemin.endsWith('/accueil/outils.js') || chemin.includes('/outils/');
   e.respondWith(frais
     // Pages, liste des outils et fichiers des outils : réseau d'abord (toujours à jour), cache si hors ligne.
     // « no-cache » : le navigateur revérifie auprès du serveur au lieu de resservir sa copie (réponse 304 si rien n'a changé)
